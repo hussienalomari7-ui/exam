@@ -1,0 +1,155 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUST - OE Online Exams</title>
+    <link rel="stylesheet" href="exam.css">
+</head>
+<body>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-screen" class="screen flex-container">
+        <!-- Left Side Portal Panel -->
+        <div class="portal-left">
+            <div class="portal-header">
+                <div class="uni-logo-placeholder">
+                    <span class="logo-icon">🎓</span>
+                </div>
+                <div class="uni-title">
+                    <h2>Jordan University of Science & Technology</h2>
+                    <p>Irbid, Jordan - Est. 1986</p>
+                </div>
+            </div>
+            
+            
+            <div class="portal-center-content">
+                <h1>Online Exam Portal</h1>
+                
+                <!-- Locked PC Card -->
+                <div class="glass-card pc-card">
+                    <div class="card-status"><span class="dot active-dot"></span> Locked PC</div>
+                    <div class="pc-number">28</div>
+                    <div class="lab-name">Lab: <span class="cyan-text">Med PH1L</span></div>
+                </div>
+
+                <!-- Notifications Card -->
+                <div class="glass-card notes-card">
+                    <div class="card-status">🔔 Notifications</div>
+                    <div class="notes-content">No message</div>
+                </div>
+            </div>
+            <div class="bottom-refresh">🔄</div>
+        </div>
+
+        <!-- Right Side Login Form Panel -->
+        <div class="portal-right">
+            <div class="brand-header">
+                <div class="brand-logo">✔️</div>
+                <div class="brand-text">
+                    <h2>JUST - OE</h2>
+                    <p>Online Exams</p>
+                </div>
+            </div>
+
+            <form id="login-form" class="login-box">
+                <h3>👨‍🎓 Student Login</h3>
+                
+                <div class="input-group">
+                    <label>STUDENT ID | الرقم الجامعي</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="student-id" placeholder="Student ID">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>PASSWORD | كلمة المرور (خدمات الطالب)</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔑</span>
+                        <input type="password" id="password" placeholder="Online Service Password">
+                        <span class="password-toggle">👁️</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">LOGIN →</button>
+                
+                <div id="live-clock" class="login-clock">00:00:00 AM</div>
+            </form>
+
+            <div class="portal-footer">
+                Copyright © 2026 Jordan University of Science and Technology
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. EXAM SCREEN -->
+    <div id="exam-screen" class="screen" style="display: none;">
+        <div class="exam-header">
+            <div class="exam-title-bar">
+                <h2>Online Examination Session</h2>
+                <div class="progress-badge" id="progress-text">Question 1 of 30</div>
+            </div>
+            <div class="timer-container">
+                <div class="timer-box" id="timer-display">Time left 0:30:00</div>
+                <button class="btn-hide" id="btn-hide-timer">Hide</button>
+            </div>
+        </div>
+
+        <div class="exam-container">
+            <div class="question-card" id="question-card">
+                <div class="question-text" id="q-text">
+                    Observe the database scenario and answer the following question:
+                </div>
+                
+                <!-- Simulated Diagram Box from Screenshot -->
+                <div class="diagram-container" id="diagram-box">
+                    <div class="diagram-mock">
+                        <div class="diagram-title">EXAM SYSTEM DIAGRAM SCHEMA (MOCK-ASSET)</div>
+                        <div class="diagram-shapes">
+                            <span class="shape-ellipse">EntityID</span>
+                            <span class="shape-line"></span>
+                            <span class="shape-rect">RELATIONAL_TABLE</span>
+                            <span class="shape-line"></span>
+                            <span class="shape-diamond">AssociatedWith</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="options-container" id="options-block">
+                    <!-- Dynamic Options Inserted Here -->
+                </div>
+            </div>
+
+            <div class="exam-navigation">
+                <button class="btn-nav" id="btn-prev" disabled>◀ Previous</button>
+                <button class="btn-nav btn-next" id="btn-next">Next ▶</button>
+                <button class="btn-submit" id="btn-submit-exam" style="display: none;">Submit Exam 📥</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. RESULT SCREEN -->
+    <div id="result-screen" class="screen flex-center-all" style="display: none;">
+        <div class="result-card">
+            <h2>Exam Performance Report</h2>
+            <div class="divider"></div>
+            
+            <div class="score-display">
+                <span class="score-label">Your Final Score:</span>
+                <span class="score-value" id="final-score-value">0 / 30</span>
+            </div>
+
+            <div class="meme-container">
+                <img id="meme-image" src="mid.jpg" alt="Performance Feedback Meme">
+                <p id="meme-caption">Not bad, keep improving!</p>
+            </div>
+
+            <button class="btn-restart" onclick="location.reload()">Restart Simulator</button>
+        </div>
+    </div>
+
+    <script src="exam.js"></script>
+</body>
+</html>
